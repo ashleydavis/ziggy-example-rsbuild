@@ -1,3 +1,5 @@
+# The Windows jobs run on windows-2022 rather than windows-latest: the windows-2025-vs2026 image built on 2026-12-07 carries no
+# unzip, which mise-action and the ffmpeg install unpack their downloads with, and windows-latest draws either that image or the one before it.
 name: Release Windows
 
 # Builds the Ziggy Rsbuild example for Windows in app-build. Then, side by side, package makes the release package, the unit tests
@@ -104,7 +106,7 @@ jobs:
     # which the setup step fetches. The smoke tests drive this build. It saves the build and its Zig build cache under the key
     # example-build-windows-<commit>, which the jobs that need app-build restore.
     timeout-minutes: 60
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -196,7 +198,7 @@ jobs:
     # example-package-windows-<commit>, which create-release restores.
     needs: app-build
     timeout-minutes: 60
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -263,7 +265,7 @@ jobs:
     # smoke tests.
     needs: app-build
     timeout-minutes: 50
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -324,7 +326,7 @@ jobs:
     # app-build made.
     needs: app-build
     timeout-minutes: 75
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

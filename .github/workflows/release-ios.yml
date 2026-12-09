@@ -1,3 +1,5 @@
+# The arm64 macOS jobs run on macos-26, the image macos-latest names (macos-26-arm64, which passed), so a macOS
+# promotion in the fleet cannot change CI under unchanged code.
 name: Release iOS
 
 # Builds the Ziggy Rsbuild example for the iOS simulator in app-build. Then, side by side, package makes the release package, the
@@ -105,7 +107,7 @@ jobs:
     # saves the build and its Zig build cache under the key example-build-ios-<commit>, which the jobs that need app-build
     # restore.
     timeout-minutes: 60
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -189,7 +191,7 @@ jobs:
     # saves the package under the key example-package-ios-<commit>, which create-release restores.
     needs: app-build
     timeout-minutes: 60
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -248,7 +250,7 @@ jobs:
     # smoke tests.
     needs: app-build
     timeout-minutes: 50
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -307,7 +309,7 @@ jobs:
     # The app's smoke tests on an iOS simulator. They drive the simulator build app-build made.
     needs: app-build
     timeout-minutes: 75
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

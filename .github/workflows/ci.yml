@@ -113,7 +113,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Setup Zig (version from mise.toml)
-        uses: jdx/mise-action@v2
+        uses: jdx/mise-action@v5
         with:
           install_args: zig jq
 
@@ -203,7 +203,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Setup Zig (version from mise.toml)
-        uses: jdx/mise-action@v2
+        uses: jdx/mise-action@v5
         with:
           install_args: zig jq
 

@@ -16,7 +16,7 @@ public final class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         WebView webView = new WebView(this);
         setContentView(webView);
-        nativeApp = new ZiggyNativeApp(this, webView, "ziggy_example_rsbuild", 5, 2);
+        nativeApp = new ZiggyNativeApp(this, webView, "ziggy_example_rsbuild", 5);
         nativeApp.start();
     }
 
